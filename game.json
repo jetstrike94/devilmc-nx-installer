@@ -1,0 +1,30 @@
+{
+  "title": "Devil May Cry 4",
+  "package": "dmc4-nx",
+  "nro": "dmc4-nx.nro",
+  "shaders": true,
+  "asis": [
+    "default\\.xex"
+  ],
+  "min_pack_size": 4096,
+  "zxc": [
+    "nativeXenon/movie/.*"
+  ],
+  "lz4": [
+    ".*"
+  ],
+  "skip": [
+    "\\$SystemUpdate/.*",
+    "achievements/.*"
+  ],
+  "needs": [
+    "nativeXenon/system/xfshader/.*\\.bfx"
+  ],
+  "dlc": false,
+  "lsfg": true,
+  "texts": {
+    "game": "Your Xbox 360 disc of Devil May Cry 4 as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>nativeXenon</code>).",
+    "settings": "The game writes its settings file, <code>dmc4.toml</code>, at its first start.",
+    "footer": "Devil May Cry 4 is a trademark of Capcom. Not affiliated with or endorsed by Capcom, Microsoft or Nintendo."
+  }
+}
