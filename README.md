@@ -19,7 +19,7 @@ A release, with a build made with `-DBANJO_RENUT_RELEASE_SHADERS=ON` (`--pipelin
 `tools/dmc4_merge_lists.py`):
 
 ```bash
-python tools/make_release.py --port <dmc4-nx> --nro <NRO> --game <game folder> --records <dmc4_shader_records.json> --pipeline-list <pipeline_list.bin> --version <version>
+python tools/make_release.py --port <dmc4-nx> --nro <NRO> --game <game folder> --records <dmc4_shader_records.json> --pipeline-list <pipeline_list.bin> --version <version> --variant-arg=--generic --variant-arg=--raw-inputs --variant-arg=<pipeline_list.bin>
 node test/full_node.mjs <disc image or game folder> <out.zip> --reference
 python test/check_zip.py <out.zip> <game folder>
 ```
