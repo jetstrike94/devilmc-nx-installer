@@ -6,14 +6,22 @@ port's NRO, in one zip for the SD card. Nothing is uploaded, and no game data is
 
 Made from renut_nx_ultimate_installer; TEMPLATE.md is its guide. What is this game's own:
 
-- `game.json`: the files it needs, packs and leaves out. Movies and sounds are packed as they are; no re-encodes yet.
+- `game.json`: the files it needs, packs and leaves out. The archives (`.arc`), sounds and movies are compressed already (97 to 99 % of
+  their size after packing), so they are copied as they are; the rest is packed with LZ4. No re-encodes yet.
 - The shaders: 68 in `default.xex`, 2,002 in the 27 effect files of `nativeXenon/system/xfshader`, each a header and its
-  microcode apart. dmc4-nx's `tools/dmc4_shader_records.py` writes the list.
+  microcode apart. dmc4-nx's `tools/dmc4_shader_records.py` writes the list. None is in the NRO.
+- `py/`, `release/shader_common.h`, `wasm/renut_hlsl.*` and `wasm/uam.*` come from dmc4-nx (cache tag bnx7 in `lib/variants.js`), not
+  from the template: its own stop at this game's shaders. Rebuilt with Emscripten 6.0.11.
+- Frame generation (LSFG): the page needs the `Lossless.dll` with Vulkan shaders. In Steam: Lossless Scaling, Properties, Game Versions
+  & Betas, `lsfg-vk`. The normal branch's 3.3.0.0 has none, and the page refuses it.
 
-`release/` has no build yet. To fill it, with a build made with `-DBANJO_RENUT_RELEASE_SHADERS=ON`:
+A release, with a build made with `-DBANJO_RENUT_RELEASE_SHADERS=ON` (`--pipeline-list`: the recorded lists merged by dmc4-nx's
+`tools/dmc4_merge_lists.py`):
 
 ```bash
-python tools/make_release.py --port <dmc4-nx> --nro <NRO> --game <game folder> --records <dmc4_shader_records.json> --pipeline-list <pipeline_list.bin> --version 0.1.0
+python tools/make_release.py --port <dmc4-nx> --nro <NRO> --game <game folder> --records <dmc4_shader_records.json> --pipeline-list <pipeline_list.bin> --version <version>
+node test/full_node.mjs <disc image or game folder> <out.zip> --reference
+python test/check_zip.py <out.zip> <game folder>
 ```
 
 Credits and licences: NOTICES.md. GPL-3.0.

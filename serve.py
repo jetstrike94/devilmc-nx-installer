@@ -22,6 +22,9 @@ TYPES = {'.mjs': 'text/javascript', '.js': 'text/javascript', '.wasm': 'applicat
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    # dmc4-nx-installer (2026-12-19): connections kept open. With one for each of a test's reads and writes, now and then one
+    # to 127.0.0.1 is never answered and Chrome ends the test ("Failed to fetch", ERR_CONNECTION_TIMED_OUT in its net log).
+    protocol_version = 'HTTP/1.1'
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
     test_files = None
     test_packages = None
@@ -146,4 +149,7 @@ if __name__ == '__main__':
     port = int(args[0]) if args else 8193
     root = args[1] if len(args) > 1 else '.'
     handler = functools.partial(Handler, directory=root)
+    # dmc4-nx-installer (2026-12-19): Python's queue of 5 waiting connections resets some of a test's many small files
+    # ("Failed to fetch"); the page itself reads the player's files from their disk.
+    http.server.ThreadingHTTPServer.request_queue_size = 512
     http.server.ThreadingHTTPServer(('127.0.0.1', port), handler).serve_forever()

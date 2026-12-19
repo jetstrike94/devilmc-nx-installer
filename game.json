@@ -4,12 +4,13 @@
   "nro": "dmc4-nx.nro",
   "shaders": true,
   "asis": [
-    "default\\.xex"
+    "default\\.xex",
+    ".*\\.arc",
+    ".*\\.xma",
+    ".*\\.wmv"
   ],
   "min_pack_size": 4096,
-  "zxc": [
-    "nativeXenon/movie/.*"
-  ],
+  "zxc": [],
   "lz4": [
     ".*"
   ],
@@ -23,8 +24,8 @@
   "dlc": false,
   "lsfg": true,
   "texts": {
-    "game": "Your Xbox 360 disc of Devil May Cry 4 as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>nativeXenon</code>).",
-    "settings": "The game writes its settings file, <code>dmc4.toml</code>, at its first start.",
+    "game": "Your Xbox 360 disc of Devil May Cry 4 as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>nativeXenon</code>). The finished package takes about 6.5 GB on the SD card.",
+    "settings": "The game writes its settings file, <code>dmc4.toml</code>, at its first start. Press A + B + X + Y + L + R together in the game for the port's own menu.",
     "footer": "Devil May Cry 4 is a trademark of Capcom. Not affiliated with or endorsed by Capcom, Microsoft or Nintendo."
   }
 }

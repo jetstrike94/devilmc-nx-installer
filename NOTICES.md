@@ -28,7 +28,7 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 | [Emscripten](https://emscripten.org) 6.0.11 runtime and the musl libc it links | `wasm/*.mjs`, `wasm/*.wasm` | MIT and NCSA |
 
 `wasm/renut_hlsl.*` is built by `wasm/src/translator/build_wasm_translator.sh`, `wasm/uam.*` by
-`wasm/src/uam/build_wasm_uam.sh` (both from the ultimate base's sources), `wasm/lz4.*` by `wasm/src/lz4/build.sh` and
+`wasm/src/uam/build_wasm_uam.sh` (both from dmc4-nx's copy of the ultimate base's sources, with its own changes), `wasm/lz4.*` by `wasm/src/lz4/build.sh` and
 `wasm/zstd.*` by `wasm/src/zstd/build.sh`
 (Emscripten 6.0.11). `wasm/zxc.*`, `wasm/xma.*` and `wasm/wmv3.*` are vivapinata-nx-installer's, built by
 `wasm/src/zxc/build.sh`, `wasm/src/xma/build.sh` and `wasm/src/wmv3/build.sh` (Emscripten).
