@@ -4,8 +4,6 @@
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "73472b0348d4abf23a27c80ee6c5ec7f3894783c6b816d38f670af4fe74b0a38",
-      "nro": "devilmc-nx.nro",
-      "nro_sha256": "cf2320b9b41817e6f602b6a8b1c70153c0733e5fa39705cc3eb6a7f948643122",
       "game_files": {
         "default.xex": 3915776,
         "nativeXenon/movie/id/d_act/d-mov000-xbox.wmv": 341151,

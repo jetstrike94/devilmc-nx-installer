@@ -198,6 +198,9 @@ def check_lz4b(z, info, original):
 
 
 def main():
+    # --nro=<file> (devilmc-nx-installer, 2026-12-20): the NRO given to the page (game.json "own_nro": none in the release)
+    nro = next((a[6:] for a in sys.argv if a.startswith('--nro=')), None)
+    sys.argv = [a for a in sys.argv if not a.startswith('--nro=')]
     zip_path, game = sys.argv[1], sys.argv[2]
     update = sys.argv[3] if len(sys.argv) > 3 else None
     cfg = json.load(open(os.path.join(HERE, 'game.json'), encoding='utf-8'))
@@ -219,7 +222,7 @@ def main():
             raise SystemExit(f'FAIL: {bad} has a wrong CRC')
         names = set(i.filename for i in z.infolist())
         print(f'{len(names)} entries, all CRCs right')
-        release = {root + cfg['nro']: build['nro_sha256'], **{root + f['path']: f['sha256'] for f in build['files']
+        release = {root + cfg['nro']: file_sha(nro) if nro else build['nro_sha256'], **{root + f['path']: f['sha256'] for f in build['files']
                                                               if not f.get('with_cache') or root + f['path'] in names}}
         for name, want in release.items():
             if entry_sha(z, name) != want:

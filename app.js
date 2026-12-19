@@ -6,6 +6,7 @@
 // nfsmw-nx-installer's download flow, StevensND; GPL-3.0).
 import { listXiso } from './lib/xiso.js';
 import { checkGameFiles, describeProblems, optionalPaths } from './lib/game_check.js';
+import { checkOwnNro } from './lib/own_nro.js';
 import { checkUpdate, updateFromPackage } from './lib/update.js';
 import { prepareLsfg } from './lib/lsfg.js';  // 2026-12-11 (pgr4-nx hand-off 6): LSFG's shaders
 
@@ -22,6 +23,7 @@ const game = fetch('./game.json', { cache: 'no-cache' }).then((r) => r.json());
 let entries = null;
 let dlc = [];  // [{ path (under dlc/), size, file }]
 let update = null;  // blur-nx (2026-11-18): the title update when game.json names one: [{ path (in the update), size, file }]
+let ownNro = null;  // the player's own program (File) when game.json has "own_nro" (lib/own_nro.js)
 let busy = false;
 // 2026-12-11 (pgr4-nx hand-off 6): LSFG's shader cache, made from the player's Lossless.dll: [{ path, data }] or null;
 // lsfgBusy while it is being made
@@ -36,6 +38,7 @@ game.then((g) => {
   for (const el of document.querySelectorAll('[data-text]')) el.innerHTML = g.texts?.[el.dataset.text] || '';
   if ($('dlc-step')) $('dlc-step').hidden = !g.dlc;  // a port's page may leave the DLC step out (blur-nx-installer)
   $('update-step').hidden = !g.update;
+  $('nro-step').hidden = !g.own_nro;
   $('lsfg-step').hidden = !g.lsfg;  // 2026-12-11: a port built with LSFG (the base's deko3d builds are)
   for (const el of document.querySelectorAll('[data-update]')) el.textContent = g.update?.[el.dataset.update] || '';
   // the steps' numbers, over the ones this game shows
@@ -100,11 +103,11 @@ function show(state, text, box = detected) {
   box.textContent = text;
 }
 
-let needsUpdate = false;
-game.then((g) => { needsUpdate = !!g.update; updateCreate(); });
+let needsUpdate = false, needsNro = false;
+game.then((g) => { needsUpdate = !!g.update; needsNro = !!g.own_nro; updateCreate(); });
 
 function updateCreate() {
-  create.disabled = busy || lsfgBusy || !entries || (needsUpdate && !update);
+  create.disabled = busy || lsfgBusy || !entries || (needsUpdate && !update) || (needsNro && !ownNro);
 }
 
 // list: [{ path (in the game), size, file, offset (in a disc image) }]
@@ -170,6 +173,33 @@ async function chooseDlc(list) {
   show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.`, dlcDetected);
   dlc = kept;
 }
+
+// devilmc-nx-installer (2026-12-20): the player's own program, checked here and again when the zip is made
+$('nro').addEventListener('change', async (event) => {
+  const [file] = event.target.files;
+  event.target.value = '';
+  if (!file) return;
+  ownNro = null;
+  updateCreate();
+  const box = $('nro-detected');
+  $('nro-chosen').textContent = `${file.name}: ${formatSize(file.size)}`;
+  show('', 'Checking the program...', box);
+  try {
+    const g = await game;
+    // a Switch program is some 70 MB: a disc image chosen here by mistake is not read whole
+    const problem = file.size > 1 << 29 ? 'This is not a Switch program (.nro).'
+      : checkOwnNro(new Uint8Array(await file.arrayBuffer()), g.own_nro.title, g.package);
+    if (problem) {
+      show('bad', problem, box);
+      return;
+    }
+    show('good', `${g.package}, ready for the package.`, box);
+    ownNro = file;
+    updateCreate();
+  } catch (error) {
+    show('bad', `${file.name}: ${error.message}`, box);
+  }
+});
 
 // blur-nx (2026-11-18): the title update (game.json "update"), as the Xbox 360 package the player has (lib/stfs.js reads
 // it here) or the folder it was extracted to; checked against the release's (lib/update.js). Its default.xexp goes to
@@ -352,7 +382,7 @@ const helper = downloadHelper();
 helper.catch(() => {});
 
 create.addEventListener('click', async () => {
-  if (!entries || busy || (needsUpdate && !update)) return;
+  if (!entries || busy || (needsUpdate && !update) || (needsNro && !ownNro)) return;
   let controller;
   try {
     controller = await helper;
@@ -412,5 +442,6 @@ create.addEventListener('click', async () => {
                     leave_out: $('leave-out') ? $('leave-out').checked : true,
                     coverage: document.querySelector('input[name="coverage"]:checked')?.value };
   worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, lsfg: lsfgFiles || [],
+                       nro: ownNro,
                        port: channel.port1 }, [channel.port1]);
 });

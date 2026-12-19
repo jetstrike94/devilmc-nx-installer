@@ -2,6 +2,7 @@
 //   node test/full_node.mjs <game folder> <out.zip> [--dlc=<folder>] [--no-compile] [--threads=N] [--glsl-threads=N]
 //        [--native-glsl=<the port's glsl_opt folder>] [--reference] [--update=<the title update's package or folder>]
 //        [--opus] [--no-audio] [--no-movies] [--coverage=NAME (a manifest coverage level; default the first)]
+//        [--nro=<the port's NRO> (game.json "own_nro": the release has none)]
 // --keep-unused (ilomilo-nx, 2026-11-26): keep game.json's "leave_out" files (the page's box unticked; left out by default).
 // --opus (2026-11-23): game.json's audio re-encoded with ffmpeg's libopus (test/opus_node.mjs; the page uses the
 // browser's encoder); without it Node has no Opus encoder and the sounds are packed as they are. The movies' H.265
@@ -131,7 +132,10 @@ else if (updateAt) {
   update = pkg.files;
   console.log(`${stamp()} ${pkg.name}: ${update.length} files`);
 }
+const nroAt = opt('nro', '');
+const nroBytes = nroAt ? new Uint8Array(fs.readFileSync(nroAt)) : null;
 const report = await buildPackage({
+  nro: nroBytes && { size: nroBytes.length, read: async (o, l) => nroBytes.slice(o, o + l) },
   game, manifest, files, dlc: dlcDir ? folderFiles(dlcDir) : [], update, fetchRelease, tools, sink, compile: !flag('no-compile'),
   options: { movies: !flag('no-movies'), audio: !flag('no-audio'), leave_out: !flag('keep-unused'),
              coverage: opt('coverage', undefined) },
