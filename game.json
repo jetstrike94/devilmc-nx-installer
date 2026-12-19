@@ -1,7 +1,7 @@
 {
   "title": "Devil May Cry 4",
-  "package": "dmc4-nx",
-  "nro": "dmc4-nx.nro",
+  "package": "devilmc-nx",
+  "nro": "devilmc-nx.nro",
   "shaders": true,
   "asis": [
     "default\\.xex",

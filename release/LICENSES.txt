@@ -1,69 +1,92 @@
-KATAMARI-NX - licenses of the software in this package
-======================================================
+DEVILMC-NX - licenses of the software in this package
+=====================================================
 
-katamari-nx.nro is free software under the GNU General Public License, version 3 (full text below).
-Source code: https://github.com/ChanseyIsTheBest/katamari-nx
+devilmc-nx.nro (Devil May Cry 4 on the Nintendo Switch) is free software under the GNU General Public License, version 3
+(full text below).
+Source code: https://github.com/jetstrike94/devilmc-nx
 
 It contains code from these projects and libraries, under their own licenses (full texts below):
 
-  katamari-nx, by ChanseyIsTheBest ..................................... GPL-3.0
-  futari-nx, by ChanseyIsTheBest ....................................... GPL-3.0
-  sa2-nx, by ChanseyIsTheBest (the port it started from) .............. GPL-3.0
+  devilmc-nx, by jetstrike94 .......................................... GPL-3.0
+  renut_nx_ultimate_base, by ChanseyIsTheBest, and the ports whose
+    fixes it carries (the list: THIRD_PARTY_NOTICES.md and
+    docs/ultimate-fixes.md in the source) ............................. GPL-3.0
+  renut-nx (banjo-nx), by ChanseyIsTheBest (the renderer's
+    adaptation, plume's deko3d back end, the shader passes) ........... GPL-3.0
+  katamari-nx, futari-nx, sa2-nx, rr6-nx, sasrt-nx and culdcept-nx,
+    by ChanseyIsTheBest ............................................... GPL-3.0
   masseffect-nx, by NebadasSwifty (the native renderer it grew from) ... GPL-3.0
-  nfsmw-nx, by StevensND (the Horizon layer of the SDK and tools) ...... GPL-3.0, BSD-3-Clause (SDK parts)
-  NFSMW Recompiled, by madelrandel-blip ................................ GPL-3.0
+  nfsmw-nx, by StevensND (the Horizon layer of the SDK and tools) ..... GPL-3.0, BSD-3-Clause (SDK parts)
+  NFSMW Recompiled, by madelrandel-blip ............................... GPL-3.0
   ReXGlue SDK, by Tom Clay, with portions from Xenia (Ben Vanik and
-    the Xenia project contributors) .................................... BSD-3-Clause
+    the Xenia project contributors) ................................... BSD-3-Clause
+  Ridge Racer 6 Recomp, by Sirhalo23 (the sound loops' fields) ........ BSD-3-Clause
   reNut, by reNut and masterspike52 (the Direct3D-level renderer),
-    through banjo-nx's adaptation ...................................... used with its author's permission
-  banjo-nx, by ChanseyIsTheBest (the renderer's adaptation, plume's
-    deko3d back end, the shader passes) ................................ GPL-3.0
-  rr6-nx, sasrt-nx and culdcept-nx, by ChanseyIsTheBest (the LZ4 / ZXC
-    game files, the Opus sounds, the H.265 movies, the DLC read in
-    place; through the ultimate base) ................................... GPL-3.0
-  plume, by renderbag and contributors ................................. MIT
-  deko3d, by fincs (devkitPro) ......................................... zlib License
-  uam, by fincs, with SwitchWakerHD's patches .......................... zlib License, MPL-2.0 (the patches)
-  Mesa (the GLSL compiler parts uam imports) ........................... MIT
-  smol-v, by Aras Pranckevicius ........................................ MIT
-  FFmpeg (libavcodec, libavutil) ....................................... LGPL-2.1-or-later
-  FFmpeg 7.1 as devkitPro's switch-ffmpeg builds it, with averne's
-    nvtegra backend (the H.265 movies on NVDEC: nxvideo) ................ GPL (built with --enable-gpl)
-  libopus (devkitPro's switch-libopus: the Opus sounds) ................ BSD-3-Clause
-  LZ4, by Yann Collet .................................................. BSD-2-Clause
-  ZXC, by Bertrand Lebonnois, with rapidhash by Nicolas De Carli ....... BSD-3-Clause; MIT
-  libmspack, by Stuart Caie ............................................ LGPL-2.1
-  glslang .............................................................. BSD-3-Clause and others
-  SPIRV-Headers ........................................................ MIT (Khronos)
-  Vulkan-Headers ....................................................... Apache-2.0 or MIT (MIT used here)
-  fmt .................................................................. MIT
-  spdlog ............................................................... MIT
-  Dear ImGui ........................................................... MIT
-  Vulkan Memory Allocator .............................................. MIT
-  SIMDe ................................................................ MIT
-  toml++ ............................................................... MIT
-  o1heap ............................................................... MIT
-  AES-128, by LuoPeng .................................................. MIT
-  xxHash ............................................................... BSD-2-Clause
-  utfcpp ............................................................... BSL-1.0
-  libnx ................................................................ ISC
-  zlib, by Jean-loup Gailly and Mark Adler ............................. zlib License
-  Zstandard ............................................................ BSD-3-Clause
-  Expat ................................................................ MIT
+    through banjo-nx's adaptation ..................................... used with its author's permission
+  blacklight_reswitch and celosia-nx, by lemasterxar5 (the frame
+    generation's hooks) ............................................... GPL-3.0
+  lsfg-deko3d, by PalindromicBreadLoaf (the frame generation), from
+    NaGaa95's Cemu-nx ................................................. GPL-3.0-or-later
+  plume, by renderbag and contributors ................................ MIT
+  deko3d, by fincs (devkitPro) ........................................ zlib License
+  uam, by fincs, with SwitchWakerHD's patches ......................... zlib License, MPL-2.0 (the patches)
+  Mesa (the GLSL compiler parts uam imports) .......................... MIT
+  SMAA, by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando
+    Navarro and Diego Gutierrez ....................................... MIT-style
+  FidelityFX Super Resolution 1, by Advanced Micro Devices ............ MIT
+  smol-v, by Aras Pranckevicius ....................................... MIT
+  FFmpeg (libavcodec, libavutil) ...................................... LGPL-2.1-or-later
+  LZ4, by Yann Collet ................................................. BSD-2-Clause
+  ZXC, by Bertrand Lebonnois, with rapidhash by Nicolas De Carli ...... BSD-3-Clause; MIT
+  libmspack, by Stuart Caie ........................................... LGPL-2.1
+  glslang ............................................................. BSD-3-Clause and others
+  SPIRV-Headers ....................................................... MIT (Khronos)
+  Vulkan-Headers ...................................................... Apache-2.0 or MIT (MIT used here)
+  fmt ................................................................. MIT
+  spdlog .............................................................. MIT
+  Dear ImGui, with stb by Sean Barrett ................................ MIT
+  Vulkan Memory Allocator ............................................. MIT
+  SIMDe ............................................................... MIT
+  toml++ .............................................................. MIT
+  CLI11, by Henry Schreiner (University of Cincinnati) ................ BSD-3-Clause
+  o1heap .............................................................. MIT
+  AES-128, by LuoPeng ................................................. MIT
+  TinySHA1, by Saurav Mohapatra ....................................... ISC-style
+  SHA-256, by Stephan Brumme (changed for Xenia) ...................... zlib License
+  RC4, by Whistle Communications ...................................... its own notice
+  DES, by Faraz Fallahi ............................................... MIT
+  Rijndael (AES), by Vincent Rijmen, Antoon Bosselaers and
+    Paulo Barreto ..................................................... public domain
+  RenderDoc's application header, by Baldur Karlsson .................. MIT
+  xxHash .............................................................. BSD-2-Clause
+  utfcpp .............................................................. BSL-1.0
+  libnx ............................................................... ISC
+  zlib, by Jean-loup Gailly and Mark Adler ............................ zlib License
+  Zstandard ........................................................... BSD-3-Clause
+  The game menu's fonts:
+    Karla, by Jonathan Pinhorn ........................................ SIL Open Font License 1.1
+    Cousine, by Steve Matteson ........................................ SIL Open Font License 1.1
+    Roboto, by Christian Robertson .................................... Apache-2.0
+    ProggyTiny, by Tristan Grimmer .................................... MIT
 
 FFmpeg and libmspack are covered by the GNU Lesser General Public License, version 2.1. Their source code, including
-the files changed for this port, and everything needed to rebuild katamari-nx.nro and relink it with modified versions of
-those libraries, are available at https://github.com/ChanseyIsTheBest/katamari-nx (see THIRD_PARTY_NOTICES.md and
+the files changed for this port, and everything needed to rebuild devilmc-nx.nro and relink it with modified versions of
+those libraries, are available at https://github.com/jetstrike94/devilmc-nx (see THIRD_PARTY_NOTICES.md and
 docs/building.md there). FFmpeg is https://ffmpeg.org; libmspack is https://www.cabextract.org.uk/libmspack/.
-The H.265 movie decoder (tools/switch/nxvideo there) is FFmpeg 7.1 built by devkitPro's switch-ffmpeg recipe with
---enable-gpl and averne's nvtegra backend; its build script and the shim are in that folder.
+
+The frame generation's shaders are Lossless Scaling's (Lossless.dll). They are not part of this software: the installer
+makes them only from a copy the player has, and they must not be shared.
 
 The folders game_root/ and dlc/ and the files deko3d_glsl.bin and deko3d_shaders.bin (the game's shaders, made by the
 installer and by the console) are made from your own copy of the game. They are not covered by these licenses and
 must not be shared.
 
+Devil May Cry is a trademark of CAPCOM CO., LTD. The program's icon is the game's cover artwork, (c) CAPCOM, and is not
+covered by these licenses. Nintendo Switch is a trademark of Nintendo. This project is not affiliated with or endorsed
+by either of them.
+
 ====================================================================================================================
-GNU General Public License, version 3 (katamari-nx, futari-nx, sa2-nx, masseffect-nx, nfsmw-nx, NFSMW Recompiled, banjo-nx)
+GNU General Public License, version 3 (devilmc-nx and the GPL-3.0 projects above)
 ====================================================================================================================
 
                     GNU GENERAL PUBLIC LICENSE
@@ -2585,31 +2608,11 @@ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWIS
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ====================================================================================================================
-Expat (MIT)
-====================================================================================================================
-
-Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper
-Copyright (c) 2001-2025 Expat maintainers
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
-rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
-persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
-Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-====================================================================================================================
 reNut (the Direct3D-level renderer)
 ====================================================================================================================
 
 reNut, https://github.com/masterspike52/reNut, by reNut and masterspike52. It has no license file; its author
-permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of katamari-nx's source, under
+permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of devilmc-nx's source, under
 the GNU General Public License, version 3 above.
 
 ====================================================================================================================
@@ -2719,7 +2722,7 @@ uam: SwitchWakerHD's patches (MPL-2.0)
 
 The changes to uam marked "SwitchWakerHD patch N" are subject to the terms of the Mozilla Public License, v. 2.0.
 A copy of the MPL is at https://mozilla.org/MPL/2.0/. Their source code is in app/thirdparty/uam of
-https://github.com/ChanseyIsTheBest/katamari-nx.
+https://github.com/jetstrike94/devilmc-nx.
 
 ====================================================================================================================
 smol-v (MIT)
@@ -2838,50 +2841,378 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================================
-BSD 3-Clause License (libopus)
+Karla and Cousine (SIL Open Font License 1.1)
 ====================================================================================================================
 
-Copyright 2001-2011 Xiph.Org, Skype Limited, Octasic,
-                    Jean-Marc Valin, Timothy B. Terriberry,
-                    CSIRO, Gregory Maxwell, Mark Borgerding,
-                    Erik de Castro Lopo
+Karla: Copyright (c) 2011, Jonathan Pinhorn (pinhorn.typedesign@gmail.com), with Reserved Font Names "Karla" and
+"Karla Tamil".
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
+Cousine: Digitized data copyright (c) 2010 Google Corporation. Designed by Steve Matteson.
+Cousine is a trademark of Google and may be registered in certain jurisdictions.
 
-- Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
+Both are unchanged, and licensed under the SIL Open Font License, Version 1.1, which follows and is also at
+https://openfontlicense.org.
 
-- Redistributions in binary form must reproduce the above copyright
-notice, this list of conditions and the following disclaimer in the
-documentation and/or other materials provided with the distribution.
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
-- Neither the name of Internet Society, IETF or IETF Trust, nor the
-names of specific contributors, may be used to endorse or promote
-products derived from this software without specific prior written
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
 permission.
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
-OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+====================================================================================================================
+Roboto (Apache License 2.0)
+====================================================================================================================
+
+Copyright 2011 Google Inc. All Rights Reserved. Roboto is a trademark of Google.
+Licensed under the Apache License, Version 2.0: its full text is in the glslang section above, and at
+https://www.apache.org/licenses/LICENSE-2.0. The font is unchanged.
+
+====================================================================================================================
+ProggyTiny (MIT)
+====================================================================================================================
+
+MIT License
+
+Copyright (c) 2004 Tristan Grimmer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================================================================
+SMAA
+====================================================================================================================
+
+Copyright (C) 2013 Jorge Jimenez (jorge@iryoku.com)
+Copyright (C) 2013 Jose I. Echevarria (joseignacioechevarria@gmail.com)
+Copyright (C) 2013 Belen Masia (bmasia@unizar.es)
+Copyright (C) 2013 Fernando Navarro (fernandn@microsoft.com)
+Copyright (C) 2013 Diego Gutierrez (diegog@unizar.es)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software. As clarification, there is no
+requirement that the copyright notice and permission be included in binary
+distributions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+====================================================================================================================
+FidelityFX Super Resolution 1 (MIT)
+====================================================================================================================
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files(the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and / or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions :
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+====================================================================================================================
+CLI11 (BSD-3-Clause)
+====================================================================================================================
+
+CLI11 2.6 Copyright (c) 2017-2025 University of Cincinnati, developed by Henry
+Schreiner under NSF AWARD 1414736. All rights reserved.
+
+Redistribution and use in source and binary forms of CLI11, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-Opus is subject to the royalty-free patent licenses which are
-specified at:
+====================================================================================================================
+Ridge Racer 6 Recomp (BSD-3-Clause)
+====================================================================================================================
 
-Xiph.Org Foundation:
-https://datatracker.ietf.org/ipr/1524/
+BSD 3-Clause License
 
-Microsoft Corporation:
-https://datatracker.ietf.org/ipr/1914/
+Copyright (c) 2026, Sirhalo23
 
-Broadcom Corporation:
-https://datatracker.ietf.org/ipr/1526/
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+====================================================================================================================
+TinySHA1
+====================================================================================================================
+
+Copyright (c) 2012-22 SAURAV MOHAPATRA <mohaps@gmail.com>
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Taken from https://github.com/mohaps/TinySHA1
+Modified for use by Xenia
+
+====================================================================================================================
+SHA-256, by Stephan Brumme (zlib License)
+====================================================================================================================
+
+Copyright (c) 2014,2015 Stephan Brumme. All rights reserved. Altered for use in Xenia.
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any
+damages arising from the use of this software.
+
+Permission is granted to anyone to use this software for any
+purpose, including commercial applications, and to alter it and
+redistribute it freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you
+   must not claim that you wrote the original software. If you use
+   this software in a product, an acknowledgment in the product
+   documentation would be appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and
+   must not be misrepresented as being the original software.
+3. This notice may not be removed or altered from any source
+   distribution.
+
+====================================================================================================================
+RC4, by Whistle Communications
+====================================================================================================================
+
+Copyright (c) 1996-2000 Whistle Communications, Inc.
+All rights reserved.
+
+Subject to the following obligations and disclaimer of warranty, use and
+redistribution of this software, in source or object code forms, with or
+without modifications are expressly permitted by Whistle Communications;
+provided, however, that:
+1. Any and all reproductions of the source or object code must include the
+   copyright notice above and the following disclaimer of warranties; and
+2. No rights are granted, in any manner or form, to use Whistle
+   Communications, Inc. trademarks, including the mark "WHISTLE
+   COMMUNICATIONS" on advertising, endorsements, or otherwise except as
+   such appears in the above copyright notice or in the software.
+
+THIS SOFTWARE IS BEING PROVIDED BY WHISTLE COMMUNICATIONS "AS IS", AND
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, WHISTLE COMMUNICATIONS MAKES NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, REGARDING THIS SOFTWARE,
+INCLUDING WITHOUT LIMITATION, ANY AND ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+WHISTLE COMMUNICATIONS DOES NOT WARRANT, GUARANTEE, OR MAKE ANY
+REPRESENTATIONS REGARDING THE USE OF, OR THE RESULTS OF THE USE OF THIS
+SOFTWARE IN TERMS OF ITS CORRECTNESS, ACCURACY, RELIABILITY OR OTHERWISE.
+IN NO EVENT SHALL WHISTLE COMMUNICATIONS BE LIABLE FOR ANY DAMAGES
+RESULTING FROM OR ARISING OUT OF ANY USE OF THIS SOFTWARE, INCLUDING
+WITHOUT LIMITATION, ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+PUNITIVE, OR CONSEQUENTIAL DAMAGES, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES, LOSS OF USE, DATA OR PROFITS, HOWEVER CAUSED AND UNDER ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF WHISTLE COMMUNICATIONS IS ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGE.
+
+====================================================================================================================
+DES (MIT)
+====================================================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Faraz Fallahi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+====================================================================================================================
+RenderDoc's application header (MIT)
+====================================================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2015-2016 Baldur Karlsson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

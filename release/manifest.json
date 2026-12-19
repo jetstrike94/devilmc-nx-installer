@@ -4,8 +4,8 @@
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "73472b0348d4abf23a27c80ee6c5ec7f3894783c6b816d38f670af4fe74b0a38",
-      "nro": "dmc4-nx.nro",
-      "nro_sha256": "a5d5f6c1e3ead022f615138ed3e635f115a659ba4b1ea08104cf25d0ca267ad9",
+      "nro": "devilmc-nx.nro",
+      "nro_sha256": "cf2320b9b41817e6f602b6a8b1c70153c0733e5fa39705cc3eb6a7f948643122",
       "game_files": {
         "default.xex": 3915776,
         "nativeXenon/movie/id/d_act/d-mov000-xbox.wmv": 341151,
@@ -16456,6 +16456,11 @@
           "source": "pipeline_list.bin",
           "with_cache": true,
           "sha256": "687f91510011a0c527a9d786ee6bab6c9625c9f3e8342378fd567326a17065d6"
+        },
+        {
+          "path": "LICENSES.txt",
+          "source": "LICENSES.txt",
+          "sha256": "af4c45180afd301e2ada9fb426a3ffc11cbf6a4640215144ad33708dce85567c"
         }
       ],
       "deko3d_glsl_sha256": "ee90f902379b0eb51158235211fc76077f406397f2b2eaef1a6eec08bad32ad2",
