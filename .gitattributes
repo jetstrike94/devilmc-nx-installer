@@ -3,3 +3,6 @@
 # make_release.py hashed, and the page then refuses it (blur-nx-installer's README.txt, 2026-11-19). Git keeps
 # release/ byte for byte.
 release/** -text
+# start.bat and its script keep Windows line ends, also in GitHub's ZIP (devilmc-nx-installer, 2026-12-20).
+start.bat -text
+tools/start.ps1 -text

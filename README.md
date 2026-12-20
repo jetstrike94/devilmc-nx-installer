@@ -3,6 +3,9 @@
 The web installer of [devilmc-nx](https://github.com/jetstrike94/devilmc-nx), the Nintendo Switch port of Devil May Cry 4 (Xbox 360) by jetstrike94. The page makes the Switch package
 from your own copy of the game, in your browser: the shaders from the game's files, the files packed smaller in one zip for the SD card. Nothing is uploaded, and no game data is in this repository.
 
+**To use it on a Windows PC**, nothing to install: on this page, Code, Download ZIP; extract the whole ZIP to a folder; double-click
+`start.bat`. The installer opens in the browser (Chrome or Edge). Keep the small window open until the package has downloaded.
+
 Made from renut_nx_ultimate_installer; TEMPLATE.md is its guide. What is this game's own:
 
 - `game.json`: the files it needs, packs and leaves out. The archives (`.arc`), sounds and movies are compressed already (97 to 99 % of
