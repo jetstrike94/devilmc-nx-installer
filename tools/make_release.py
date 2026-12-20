@@ -100,7 +100,7 @@ def main():
     import xxhash
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', required=True)
-    ap.add_argument('--nro', default=None, help='not with game.json "own_nro": the player makes it, the release has none')
+    ap.add_argument('--nro', required=True)
     ap.add_argument('--game', required=True)
     ap.add_argument('--edition', default='Xbox 360 disc')
     ap.add_argument('--version', default='1.0.0')
@@ -143,16 +143,10 @@ def main():
 
     # the build: default.xex and the NRO
     xex = open(os.path.join(a.game, 'default.xex'), 'rb').read()
-    build = {'edition': a.edition, 'xex_sha256': sha256(xex)}
-    if game_cfg.get('own_nro'):  # devilmc-nx-installer (2026-12-20): lib/own_nro.js
-        if a.nro or os.path.exists(os.path.join(REL, game_cfg['nro'])):
-            sys.exit('game.json "own_nro": the NRO holds the game\'s code and is the player\'s own; release/ must not have it')
-    else:
-        if not a.nro:
-            sys.exit('--nro is needed')
-        build['nro'] = game_cfg['nro']
-        shutil.copyfile(a.nro, os.path.join(REL, game_cfg['nro']))
-        build['nro_sha256'] = sha256(open(a.nro, 'rb').read())
+    build = {'edition': a.edition, 'xex_sha256': sha256(xex), 'nro': game_cfg['nro']}
+    nro = open(a.nro, 'rb').read()
+    shutil.copyfile(a.nro, os.path.join(REL, game_cfg['nro']))
+    build['nro_sha256'] = sha256(nro)
     # 2026-11-18: the game's files, which the page checks the player's copy against (tools/game_files.py)
     from game_files import game_files
     build['game_files'] = game_files(a.game, game_cfg.get('skip', []))

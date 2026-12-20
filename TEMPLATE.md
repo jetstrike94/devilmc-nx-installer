@@ -60,8 +60,7 @@ The example in this repository is Beautiful Katamari, the base's own game: the b
    `default.xex` are read from the image with the patch applied, as the runtime loads it (`lib/xexp.js`: Xenia's
    XexModule::ApplyPatch, the LZX delta step in `wasm/xexp`, built by `wasm/src/xexp/build.sh` from the SDK's own
    libmspack): a patch can change every one of them (all 519 of Blur's).
-2. **The NRO** (devilmc-nx-installer, 2026-12-20: with `game.json` `"own_nro": { "title": "<the NRO's title>" }` the release has
-   none, the player makes it from their own disc and gives it to the page: `lib/own_nro.js`): build the port with `-DBANJO_RENUT_RELEASE_SHADERS=ON` (no game shader in it). A shader the game makes
+2. **The NRO**: build the port with `-DBANJO_RENUT_RELEASE_SHADERS=ON` (no game shader in it). A shader the game makes
    at runtime (one no game file holds) must stay in the NRO: `tools/make_release.py` stops when the port's shader dump
    has one that is neither in `default.xex` nor in a record.
 3. **Shaders in the game's files** (if any): write the records, a list of where each container is (file, offset, stored

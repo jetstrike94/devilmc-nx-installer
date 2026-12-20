@@ -46,8 +46,7 @@ def main():
     if manifest.get('shader_common_sha256'):
         wanted.append(('shader_common.h', manifest['shader_common_sha256']))
     for build in manifest['builds']:
-        if build.get('nro_sha256'):  # (none with game.json "own_nro": the player brings it)
-            wanted.append((build['nro'], build['nro_sha256']))
+        wanted.append((build['nro'], build['nro_sha256']))
         if build.get('variants_sha256'):
             wanted.append(('variants.txt', build['variants_sha256']))
         if build.get('glsl_dict_sha256'):  # ssasr-nx-installer (2026-11-28): the shaders' zstd dictionary

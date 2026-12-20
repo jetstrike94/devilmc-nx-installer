@@ -10,7 +10,7 @@
 </head>
 <body>
 <h1>worker.js in a browser</h1>
-<p>Run <code>python serve.py 8193 . --test-files &lt;game folder&gt; --test-out &lt;zip&gt; --test-nro &lt;NRO&gt;</code> and open
+<p>Run <code>python serve.py 8193 . --test-files &lt;game folder&gt; --test-out &lt;zip&gt;</code> and open
   <code>/test/browser.html</code>. The worker makes the zip from the served folder (<code>?compile=0</code>: no DKSH cache; <code>?movies=0</code>, <code>?audio=0</code>: no re-encodes) (read with HTTP range requests, as
   the page reads its Files); the zip goes to the server's <code>--test-out</code> file in 8 MB writes, for
   <code>test/check_zip.py</code>. Game data: never commit or share what it writes.</p>
@@ -42,11 +42,6 @@ if (pkgList.ok) {
     log(`${pkg.name}: ${update.length} files`);
   }
 }
-
-// devilmc-nx-installer (2026-12-20): the player's own program (game.json "own_nro"), from serve.py --test-nro
-const own = await fetch('/_nro');
-const nro = own.ok ? await own.blob() : null;
-if (nro) log(`the NRO: ${nro.size} bytes`);
 
 const channel = new MessageChannel();
 const port = channel.port2;
@@ -100,7 +95,7 @@ const query = new URLSearchParams(location.search);
 const compile = query.get('compile') !== '0';
 // 2026-11-23: ?movies=0 / ?audio=0 untick the re-encodes (game.json "movies", "audio"), as the page's options
 const options = { movies: query.get('movies') !== '0', audio: query.get('audio') !== '0' };
-worker.postMessage({ entries, dlc: [], update, nro, compile, options, port: channel.port1 }, [channel.port1]);
+worker.postMessage({ entries, dlc: [], update, compile, options, port: channel.port1 }, [channel.port1]);
 const ok = await done;
 await writes;
 log(ok ? `TEST ZIP WRITTEN: ${written} bytes in ${((performance.now() - started) / 1000).toFixed(0)} s` : 'TEST FAILED', ok ? 'good' : 'bad');

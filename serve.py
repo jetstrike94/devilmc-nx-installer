@@ -9,8 +9,7 @@ on your own computer: the server listens on 127.0.0.1 only.
 --test-packages (renut-nx, 2026-11-01) serves a folder's files at /_pkg/ and their names at /_pkg_list: the title update
 and DLC packages test/browser.html gives the worker.
 --test-out <file> (rr6-nx-installer, 2026-11-10): POST /_test_write?offset=N writes the request's body at offset N of that
-file (truncated at offset 0): test/browser.html saves the zip there as it streams, for test/check_zip.py.
---test-nro <file> (devilmc-nx-installer, 2026-12-20) serves the player's own NRO at /_nro (game.json "own_nro")."""
+file (truncated at offset 0): test/browser.html saves the zip there as it streams, for test/check_zip.py."""
 import functools
 import json
 import http.server
@@ -23,22 +22,16 @@ TYPES = {'.mjs': 'text/javascript', '.js': 'text/javascript', '.wasm': 'applicat
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    # dmc4-nx-installer (2026-12-19): connections kept open. With one for each of a test's reads and writes, now and then one
-    # to 127.0.0.1 is never answered and Chrome ends the test ("Failed to fetch", ERR_CONNECTION_TIMED_OUT in its net log).
-    protocol_version = 'HTTP/1.1'
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
     test_files = None
     test_packages = None
     test_out = None
-    test_nro = None
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
     def test_path(self):
-        if self.test_nro and self.path == '/_nro':
-            return self.test_nro
         for prefix, folder in (('/_test/', self.test_files), ('/_pkg/', self.test_packages)):
             if not folder or not self.path.startswith(prefix):
                 continue
@@ -138,10 +131,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    if '--test-nro' in args:
-        at = args.index('--test-nro')
-        Handler.test_nro = args[at + 1]
-        del args[at:at + 2]
     if '--test-files' in args:
         at = args.index('--test-files')
         Handler.test_files = args[at + 1]
@@ -157,7 +146,4 @@ if __name__ == '__main__':
     port = int(args[0]) if args else 8193
     root = args[1] if len(args) > 1 else '.'
     handler = functools.partial(Handler, directory=root)
-    # dmc4-nx-installer (2026-12-19): Python's queue of 5 waiting connections resets some of a test's many small files
-    # ("Failed to fetch"); the page itself reads the player's files from their disk.
-    http.server.ThreadingHTTPServer.request_queue_size = 512
     http.server.ThreadingHTTPServer(('127.0.0.1', port), handler).serve_forever()

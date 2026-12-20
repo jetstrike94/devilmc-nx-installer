@@ -72,15 +72,6 @@
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
   </section>
-  <!-- devilmc-nx-installer (2026-12-20): the program, made by the player from their own disc (game.json "own_nro") -->
-  <section id="nro-step" hidden>
-    <h2><span class="n"></span>Add your <span data-game="nro"></span></h2>
-    <label class="button" for="nro">Choose <span data-game="nro"></span></label>
-    <input id="nro" type="file" accept=".nro">
-    <p class="note" data-text="nro"></p>
-    <div class="chosen" id="nro-chosen">Nothing chosen yet.</div>
-    <div class="detected" id="nro-detected" hidden></div>
-  </section>
   <!-- blur-nx-installer (2026-11-18): the title update, for a port recompiled from one (game.json "update") -->
   <section id="update-step" hidden>
     <h2><span class="n"></span>Add <span data-update="title"></span></h2>
@@ -108,7 +99,7 @@
     <h2><span class="n"></span>Add frame generation (optional)</h2>
     <p>The port can add a generated frame between each two of the game's own (its menu's "Frame generation (LSFG)"
       row). That needs shaders made from your own copy of Lossless Scaling's <code>Lossless.dll</code> (in its Steam
-      folder on your PC). It must be the version with Vulkan shaders: in Steam, Lossless Scaling, Properties, Game Versions &amp; Betas, choose <code>lsfg-vk</code>. Choose it here: the shaders are made in this browser and go into the package, in
+      folder on your PC). Choose it here: the shaders are made in this browser and go into the package, in
       <code>config/lsfg/Cache/Deko3D/</code>, the folder every port and emulator with LSFG reads (one copy is enough: skip this step if
       your SD card has it already). The DLL never leaves this computer and is not put in the zip.</p>
     <label class="button" for="dll">Choose Lossless.dll</label>
@@ -143,8 +134,8 @@
     <label class="option" id="leave-out-row" hidden><input id="leave-out" type="checkbox" checked>
       <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
-    <p class="note">The shaders are made from your game's own files on all of this computer's cores, and the game's small
-      files are packed with LZ4; its archives, sounds and movies are compressed already and are copied as they are. The zip downloads while it is
+    <p class="note">The shaders are made from your game's own files on all of this computer's cores, and the game's files
+      are packed on all of them with LZ4 or ZXC (the game reads them as they were). The zip downloads while it is
       written.</p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
